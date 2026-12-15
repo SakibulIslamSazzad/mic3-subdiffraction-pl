@@ -1,0 +1,104 @@
+# Sub-diffraction photoluminescence from correlated AFM
+
+MIC Hackathon 3 — Challenge 1.5, *Sub-Diffraction Photoluminescence Prediction*
+(challenge owner: Rajiv Giridharagopal, UW).
+
+Author: Sakibul Islam Sazzad
+
+## What this does
+
+Diffraction-limited PL maps of a wrinkled halide perovskite film (0.5 µm pixels) are
+registered onto correlated AFM data (topography, trEFM, KPFM; 0.16 µm pixels). The PL is then
+reconstructed at AFM resolution, with a per-pixel uncertainty.
+
+The method is a physics-constrained inverse problem rather than an image-to-image network:
+
+1. **Registration.** The raw 90×90 PL image is template-matched against PSF-blurred topography.
+   The search covers flip, rotation, scale and PSF width.
+   Result: flip + 275° rotation, scale 1.00, NCC 0.754. The best opposite-flip solution scores 0.54.
+2. **Forward operator F.** Each measured PL pixel is modelled as a Gaussian PSF ⊗ 0.5 µm box,
+   integrated over the registered AFM grid. The fitted PSF is σ = 0.60 µm (FWHM 1.4 µm).
+   This is wider than the optical limit, which is consistent with carrier diffusion adding to
+   the optical blur.
+3. **Bayesian reconstruction.** True PL on the AFM grid, `X = Φβ + U s`, where
+   - Φ holds standardised AFM features: topography, curvature, slope, trEFM `tfp` and `shift`,
+     and KPFM potential and phase;
+   - `s` is a smooth Gaussian-process residual;
+   - the observations are `y = F X + noise`.
+
+   With Gaussian priors, the posterior mean and per-pixel s.d. are exact. Hyperparameters are
+   set by marginal likelihood.
+4. **Validation.**
+   - Spatial block cross-validation: held-out 2.5 µm blocks are predicted *through F*.
+   - Calibration curves for the uncertainty.
+   - Synthetic recovery tests with known high-resolution truth.
+   - PSF-width sensitivity check.
+   - Time-resolved PL lifetimes at the six tabulated sites.
+
+## Key results
+
+| Model (block CV on held-out PL pixels) | R² | RMSE (counts) | 1σ / 2σ coverage |
+|---|---|---|---|
+| M0 GP-only deconvolution (no AFM) | 0.41 | 83.7 | 0.72 / 0.97 |
+| M1 topo + tfp + shift | 0.55 | 72.8 | 0.72 / 0.98 |
+| M2 all AFM features | 0.62 | 66.9 | 0.63 / 0.94 |
+| **M3 all features + GP residual** | **0.71** | **58.4** | **0.72 / 0.97** |
+
+- **Synthetic truth (in-model).**
+  - M3 recovers detail below the PSF scale with r = 0.98; M0 reaches 0.53.
+  - High-resolution RMSE is 30 counts for M3 and 104 for M0.
+  - Coverage is calibrated at 0.66 / 0.96.
+- **Synthetic truth with 0.3 µm texture absent from every AFM channel.**
+  - RMSE is 44 counts (M0: 106).
+  - Intervals become over-confident (1σ coverage 0.45).
+  - Conclusion: the uncertainty is conditional on the PL–AFM relation holding below the
+    diffraction limit.
+- **PSF sensitivity.** The reconstructed structure is stable (r ≥ 0.97 for σ = 0.45–0.75 µm),
+  but contrast amplitude scales with the assumed PSF.
+- **Physics.**
+  - PL is brightest on wrinkle ridges: +97 counts per s.d. of height, +50 per s.d. of curvature.
+  - PL is higher where the trEFM response is faster (tfp: −26).
+  - KPFM potential, including its dark spots, carries no PL information.
+- **TRPL.**
+  - Using the files' own time column (0.256 ns bins), all six sites give stretched-exponential
+    ⟨τ⟩ = 11–14 ns with β ≈ 0.43.
+  - The helper notebook's `linspace(0, 2500, ...)` axis is 5.6× too coarse, which is why it
+    reports ~70 ns.
+  - The ridge brightening is therefore not explained by a lifetime difference at these sites
+    (n = 6, each spot diffraction-limited).
+- **Provided ROI.** `PL_brightness_ROI.npy` matches this registration best after a shift of
+  2 rows and 1 column (about 1 µm, 0.5 µm).
+
+## Run
+
+```bash
+pip install numpy scipy opencv-python scikit-image matplotlib igor2 jupyter
+jupyter nbconvert --to notebook --execute subdiffraction_pl.ipynb   # ~2 min on 2 CPU cores
+```
+
+Or run `scripts/s01_*.py` … `scripts/s09_*.py` in order from the repository root.
+The scripts are flat (no functions), and all settings are at the top of each file.
+
+## Outputs (`outputs/`, 64×128 AFM grid, 20×10 µm)
+
+- `registered_PL_on_AFM_grid.npy` and `registered_PL_pixels_um.csv`: measured PL in AFM coordinates.
+- `subdiffraction_PL_mean.npy` and `subdiffraction_PL_sd.npy`: M3 reconstruction and 1σ uncertainty.
+- `topography_flattened_m.npy`.
+
+## Data
+
+`data/` holds the small files from Zenodo
+[10.5281/zenodo.24968106](https://doi.org/10.5281/zenodo.24968106).
+The data are by Giridharagopal, Breshears and Ginger, licensed CC BY 4.0, and are associated with
+Breshears *et al.*, ACS Nano 19, 27395 (2025), doi:10.1021/acsnano.5c05425.
+
+`instfreq.npy` (1.3 GB) and `wrinkle705_00.h5` (14 GB) are not included. This analysis uses their
+processed products, `tfp.npy` and `shift.npy`.
+
+## Limitations
+
+- Sub-diffraction detail comes from AFM channels. PL structure with no AFM signature is not
+  recoverable, and the error bars do not cover it.
+- The PSF is a single isotropic Gaussian. Carrier diffusion is folded into its width rather than
+  modelled explicitly.
+- The PL–AFM relation is linear and spatially uniform.
