@@ -43,6 +43,8 @@ The method is a physics-constrained inverse problem rather than an image-to-imag
 | M1 topo + tfp + shift | 0.55 | 72.8 | 0.72 / 0.98 |
 | M2 all AFM features | 0.62 | 66.9 | 0.63 / 0.94 |
 | **M3 all features + GP residual** | **0.71** | **58.4** | **0.72 / 0.97** |
+| M4 M3 + trEFM transient maps | 0.71 | 58.0 | 0.73 / 0.97 |
+| M5 trEFM transient maps only + GP | 0.46 | 79.6 | 0.67 / 0.95 |
 
 - **Synthetic truth (in-model).**
   - M3 recovers detail below the PSF scale with r = 0.98; M0 reaches 0.53.
@@ -59,6 +61,12 @@ The method is a physics-constrained inverse problem rather than an image-to-imag
   - PL is brightest on wrinkle ridges: +97 counts per s.d. of height, +50 per s.d. of curvature.
   - PL is higher where the trEFM response is faster (tfp: −26).
   - KPFM potential, including its dark spots, carries no PL information.
+- **trEFM transients (per pixel, from the 1.3 GB `instfreq.npy`).**
+  - Light on gives a fast photo-charging dip (median depth 7.3 Hz, at 12.8 µs).
+  - The dip is followed by a slow stretched-exponential recovery (τ ≈ 300 µs, β ≈ 0.95; median fit R² 0.98).
+  - Dip depth and β track PL even after height is removed (partial r = 0.28 each).
+  - τ_slow, the ion-related part, is spatially uniform and unrelated to PL (partial r = 0.01).
+  - Adding the transient maps to M3 does not improve held-out PL (R² 0.711 → 0.714; marginal likelihood slightly worse), so M3 stays the final model.
 - **TRPL.**
   - Using the files' own time column (0.256 ns bins), all six sites give stretched-exponential
     ⟨τ⟩ = 11–14 ns with β ≈ 0.43.
@@ -66,12 +74,13 @@ The method is a physics-constrained inverse problem rather than an image-to-imag
     reports ~70 ns.
   - The ridge brightening is therefore not explained by a lifetime difference at these sites
     (n = 6, each spot diffraction-limited).
+- **Interpretation.** Lifetimes are uniform (TRPL), and so is the slow ion-related recovery. Ridges show deeper photo-charging dips. Together these suggest ridge brightening comes from more carrier generation or out-coupling rather than slower recombination. This rests on correlations, with n = 6 TRPL sites.
 - **Provided ROI.** `PL_brightness_ROI.npy` matches this registration best after a shift of
   2 rows and 1 column (about 1 µm, 0.5 µm).
 
 ## Video
 
-[2-minute narrated walkthrough](video/mic3_subdiffraction_pl_video.mp4) (2:14, mp4). Frames come from `scripts/v01_frames.py`. The voiceover is synthetic (Kokoro TTS, `scripts/v02_narrate.py`).
+[2-minute narrated walkthrough](video/mic3_subdiffraction_pl_video.mp4) (mp4). Frames come from `scripts/v01_frames.py`. The voiceover is synthetic (Kokoro TTS, `scripts/v02_narrate.py`).
 
 ## Run
 
@@ -96,11 +105,11 @@ The scripts are flat (no functions), and all settings are at the top of each fil
 The data are by Giridharagopal, Breshears and Ginger, licensed CC BY 4.0, and are associated with
 Breshears *et al.*, ACS Nano 19, 27395 (2025), doi:10.1021/acsnano.5c05425.
 
-`instfreq.npy` (1.3 GB) and `wrinkle705_00.h5` (14 GB) are not included. This analysis uses their
-processed products, `tfp.npy` and `shift.npy`.
+`instfreq.npy` (1.3 GB) and `wrinkle705_00.h5` (14 GB) are not included. To redo the transient analysis, download `instfreq.npy` into `data/` and run `scripts/p00_bin_instfreq.py`. It writes a 144 MB binned copy that `s10` reads. Without it, the notebook uses the saved `results/trefm_transient_maps.npz`.
 
 ## Limitations
 
+- The per-pixel trEFM transients add little to PL prediction beyond `tfp` and topography.
 - Sub-diffraction detail comes from AFM channels. PL structure with no AFM signature is not
   recoverable, and the error bars do not cover it.
 - The PSF is a single isotropic Gaussian. Carrier diffusion is folded into its width rather than

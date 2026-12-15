@@ -111,5 +111,71 @@
    "kpfm_phase": 26.543518434809812
   },
   "in_sample_R2": 0.7661725046258487
+ },
+ "M4_M3_plus_transients_GP": {
+  "features": [
+   "topo",
+   "tfp",
+   "shift",
+   "curv",
+   "slope",
+   "kpfm_pot",
+   "kpfm_phase",
+   "trefm_depth",
+   "trefm_log_tau_slow",
+   "trefm_beta_slow"
+  ],
+  "gp": true,
+  "sigma_n": 60.0,
+  "tau": 50.0,
+  "ell_um": 2.0,
+  "logML": -3410.8266898805846,
+  "cv": {
+   "R2": 0.7141417412796127,
+   "RMSE": 58.020703952035284,
+   "cover_1sd": 0.728744939271255,
+   "cover_2sd": 0.9730094466936572,
+   "NLL": 5.485794253127858
+  },
+  "beta_std_units": {
+   "intercept": -3.373173154050164,
+   "topo": 83.47066329202062,
+   "tfp": -59.20646541829046,
+   "shift": -666.5974829910701,
+   "curv": 68.93760914783434,
+   "slope": -9.414571738241648,
+   "kpfm_pot": -2.3974167602718808,
+   "kpfm_phase": 18.42478799597211,
+   "trefm_depth": -559.2255946130608,
+   "trefm_log_tau_slow": 65.84577562890445,
+   "trefm_beta_slow": -98.40043826250621
+  },
+  "in_sample_R2": 0.7691362447996404
+ },
+ "M5_transients_only_GP": {
+  "features": [
+   "trefm_depth",
+   "trefm_log_tau_slow",
+   "trefm_beta_slow"
+  ],
+  "gp": true,
+  "sigma_n": 60.0,
+  "tau": 100.0,
+  "ell_um": 1.0,
+  "logML": -3486.031087529852,
+  "cv": {
+   "R2": 0.46451760678677756,
+   "RMSE": 79.62780225761588,
+   "cover_1sd": 0.6680161943319838,
+   "cover_2sd": 0.9460188933873145,
+   "NLL": 5.7681687247476745
+  },
+  "beta_std_units": {
+   "intercept": -16.002157914219424,
+   "trefm_depth": 141.52965888422477,
+   "trefm_log_tau_slow": -20.994930497432506,
+   "trefm_beta_slow": -71.2800103624686
+  },
+  "in_sample_R2": 0.7633734582802787
  }
 }

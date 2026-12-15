@@ -32,9 +32,10 @@ LINES = [
     "On held-out blocks, predicted through the forward operator, R squared is point "
     "seven one, versus point four one without A F M. And the error bars are calibrated: "
     "seventy two and ninety seven percent coverage at one and two sigma.",
-    "P L is brighter on wrinkle ridges, and where the E F M response is faster. Surface "
-    "potential carries no information. On the files' true time axis, all six "
-    "time-resolved P L sites give lifetimes of eleven to fourteen nanoseconds.",
+    "P L is brighter on wrinkle ridges, where the E F M photo-charging dip is deeper. "
+    "But P L lifetimes, eleven to fourteen nanoseconds, and the slow ion-like recovery, "
+    "about three hundred microseconds, are both uniform. So ridges generate or emit more "
+    "light; they do not recombine more slowly.",
     "With synthetic ground truth, sub-diffraction detail is recovered with a correlation "
     "of point nine eight. Texture that no A F M channel sees is lost, so I report the "
     "uncertainty as model-conditional.",

@@ -1,4 +1,4 @@
-# Narration for the 2-minute video (one paragraph per scene, ~150 wpm)
+# Narration for the video (one paragraph per scene; the synthetic voiceover reads a lightly shortened version, 2:18 total)
 
 **0:00 Title (9 s).** Hi, I'm Sakibul Islam Sazzad. For challenge 1.5, I predict photoluminescence of a halide perovskite film below the diffraction limit, using correlated AFM, with error bars.
 
@@ -12,7 +12,7 @@
 
 **1:07 Validation (15 s).** On held-out 2.5-micron blocks predicted through the forward operator, R-squared is 0.71, against 0.41 without AFM. The error bars are calibrated: 72 and 97 percent coverage at one and two sigma.
 
-**1:22 Physics (15 s).** PL is brighter on wrinkle ridges and where the trEFM response is faster. Surface potential carries no information. On the files' true 0.256-nanosecond time axis, the six TRPL sites all give lifetimes of 11 to 14 nanoseconds. So ridge brightening is not explained by lifetime there.
+**Physics.** PL is brighter on wrinkle ridges, where the EFM photo-charging dip is deeper. But PL lifetimes (11 to 14 nanoseconds) and the slow, ion-like recovery (about 300 microseconds) are both uniform. So ridges generate or emit more light; they do not recombine more slowly.
 
 **1:37 Limits (13 s).** With synthetic ground truth, sub-PSF detail is recovered at a correlation of 0.98. Texture that no AFM channel sees is lost, and the error bars become over-confident there, so I report the uncertainty as model-conditional.
 

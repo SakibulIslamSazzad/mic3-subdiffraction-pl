@@ -36,7 +36,12 @@ pot = ndimage.median_filter(kp["kpfm_pot"], 3)
 phase = ndimage.gaussian_filter(kp["kpfm_phase"], 1.0)
 tfp_s = ndimage.gaussian_filter(tfp, 0.7)       # tfp is per-pixel noisy
 shift_s = ndimage.gaussian_filter(shift, 0.7)
-maps = {"topo": topo_s, "tfp": tfp_s, "shift": shift_s, "curv": curv,
+tr = np.load(R + "trefm_transient_maps.npz")
+depth_s = ndimage.gaussian_filter(tr["trefm_depth_hz"], 0.7)
+taus_s = ndimage.gaussian_filter(np.log(tr["trefm_tau_slow_us"]), 0.7)
+betas_s = ndimage.gaussian_filter(tr["trefm_beta_slow"], 0.7)
+maps = {"trefm_depth": depth_s, "trefm_log_tau_slow": taus_s, "trefm_beta_slow": betas_s,
+        "topo": topo_s, "tfp": tfp_s, "shift": shift_s, "curv": curv,
         "slope": slope, "kpfm_pot": pot, "kpfm_phase": phase}
 std_maps = {}
 for k, v in maps.items():
@@ -50,6 +55,10 @@ models = {
                          "kpfm_phase"], False),
     "M3_all_features_GP": (["topo", "tfp", "shift", "curv", "slope", "kpfm_pot",
                             "kpfm_phase"], True),
+    "M4_M3_plus_transients_GP": (["topo", "tfp", "shift", "curv", "slope", "kpfm_pot",
+                                  "kpfm_phase", "trefm_depth", "trefm_log_tau_slow",
+                                  "trefm_beta_slow"], True),
+    "M5_transients_only_GP": (["trefm_depth", "trefm_log_tau_slow", "trefm_beta_slow"], True),
 }
 
 # --- bilinear upsampling matrix U: coarse GP nodes -> AFM pixels ---
