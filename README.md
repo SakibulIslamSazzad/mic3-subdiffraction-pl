@@ -46,6 +46,10 @@ The method is a physics-constrained inverse problem rather than an image-to-imag
 | M4 M3 + trEFM transient maps | 0.71 | 58.0 | 0.73 / 0.97 |
 | M5 trEFM transient maps only + GP | 0.46 | 79.6 | 0.67 / 0.95 |
 
+- **Robustness (`s12`).**
+  - Nested CV re-chooses hyperparameters inside each training fold. It gives the same R² = 0.711 and coverage 0.72 / 0.97, so the reported CV does not leak.
+  - We perturb the registration by ±0.25 µm (half a PL pixel) in x or y, by ±1° rotation, or by a PSF of 0.45 / 0.75 µm. Held-out R² stays at 0.68–0.72, and the reconstructed map correlates ≥ 0.91 with the reference.
+  - Holding out whole 5 µm strips (4-fold) gives R² = 0.59 with coverage 0.67 / 0.96.
 - **Synthetic truth (in-model).**
   - M3 recovers detail below the PSF scale with r = 0.98; M0 reaches 0.53.
   - High-resolution RMSE is 30 counts for M3 and 104 for M0.
@@ -85,8 +89,8 @@ The method is a physics-constrained inverse problem rather than an image-to-imag
 ## Run
 
 ```bash
-pip install numpy scipy opencv-python scikit-image matplotlib igor2 jupyter
-jupyter nbconvert --to notebook --execute subdiffraction_pl.ipynb   # ~2 min on 2 CPU cores
+pip install -r requirements.txt
+jupyter nbconvert --to notebook --execute subdiffraction_pl.ipynb   # ~5 min on 2 CPU cores
 ```
 
 Or run `scripts/s01_*.py` … `scripts/s09_*.py` in order from the repository root.
