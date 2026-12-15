@@ -69,6 +69,10 @@ The method is a physics-constrained inverse problem rather than an image-to-imag
 - **Provided ROI.** `PL_brightness_ROI.npy` matches this registration best after a shift of
   2 rows and 1 column (about 1 µm, 0.5 µm).
 
+## Video
+
+[2-minute narrated walkthrough](https://drive.google.com/file/d/1YY1deWLYnFwAz6m93iHXGOOZmsMzfRQ_/view) (also `video/mic3_subdiffraction_pl_video.mp4`). Frames come from `scripts/v01_frames.py`. The voiceover is synthetic (Kokoro TTS, `scripts/v02_narrate.py`).
+
 ## Run
 
 ```bash
