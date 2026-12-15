@@ -41,14 +41,14 @@ SCENES = [
      ["f06_weights.png", "f09_trefm_transients.png|0.0|0.34"],
      ["PL brighter on ridges and where photo-charging (trEFM dip) is deeper",
       "Uniform: TRPL lifetimes 11-14 ns and ion-like trEFM recovery ~300 us  ->  generation, not recombination"]),
-    (13, "Honest limits: synthetic ground truth",
-     ["f08_synthetic.png"],
-     ["In-model truth: sub-PSF detail recovered at r = 0.98 (deconvolution: 0.53)",
-      "Texture invisible to AFM is lost and its error bars are over-confident"]),
+    (13, "Robustness and honest limits",
+     ["f11_robustness.png", "f08_synthetic.png|0.0|0.75"],
+     ["Nested CV R2 0.711 (no leak); +/-0.25 um, +/-1 deg, PSF 0.45-0.75 um: R2 0.68-0.72",
+      "Synthetic truth: sub-PSF detail r = 0.98; AFM-invisible texture is lost (error bars over-confident)"]),
     (10, "Takeaways",
      [], ["Physics-first: registration + forward model + Bayesian fit, no black box",
           "71% of held-out PL variance from AFM, with calibrated uncertainty",
-          "Runs in 2 minutes on a laptop CPU  |  notebook, scripts and outputs on GitHub"]),
+          "Runs in ~5 minutes on a laptop CPU  |  notebook, scripts and outputs on GitHub"]),
 ]
 
 # --- draw one frame per scene ---
