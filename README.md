@@ -102,6 +102,16 @@ The scripts are flat (no functions), and all settings are at the top of each fil
 - `subdiffraction_PL_mean.npy` and `subdiffraction_PL_sd.npy`: M3 reconstruction and 1σ uncertainty.
 - `topography_flattened_m.npy`.
 
+## Timeline (disclosure)
+
+The challenges were posted on the Miro board on Dec 14, 2026; the hackathon officially launched Dec 15, 10:00 AM EST.
+Work on this entry started after the challenge was posted and before the official launch:
+
+* **Before launch (Dec 14, 11:37 PM – Dec 15, 12:15 AM EST):** registration, forward operator, reconstruction (M0–M3), first figures, first video, per-pixel trEFM transient analysis (commits `d2237c3` – `e777fee`).
+* **After launch (Dec 15, 12:28 PM EST onward):** robustness study (nested CV, registration/PSF perturbations, strip extrapolation), updated video and write-up (commits `a97b7b5`, `9537c26` and later).
+
+No work on this problem predates the challenge release. The full commit history is public.
+
 ## Data
 
 `data/` holds the small files from Zenodo
